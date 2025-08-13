@@ -2,9 +2,10 @@
 import { useState } from "react";
 import StoryForm from "@/components/StoryForm";
 import StoryViewer from "@/components/StoryViewer";
+import type { Story } from "@/lib/types";
 
 export default function SiteHome() {
-  const [result, setResult] = useState<any | null>(null);
+  const [result, setResult] = useState<Story | null>(null);
   return (
     <div className="font-sans">
       {/* Hero */}

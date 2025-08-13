@@ -1,8 +1,9 @@
 'use client'
 
 import { useState } from 'react'
+import type { Story } from '@/lib/types'
 
-type Props = { onResult: (data: any) => void }
+type Props = { onResult: (data: Story) => void }
 
 export default function StoryForm({ onResult }: Props) {
   const [childName, setChildName] = useState('Mia')
@@ -74,7 +75,8 @@ export default function StoryForm({ onResult }: Props) {
       } else {
         onResult(payload.data) // now a {title, story, tags} object
       }
-    } catch (err) {
+    } catch (error) {
+      console.error('Error generating story:', error)
       setError('Network error. Please try again.')
     } finally {
       setLoading(false)
@@ -85,7 +87,7 @@ export default function StoryForm({ onResult }: Props) {
     <form onSubmit={onSubmit}>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium mb-1 text-white/90">Child's Name</label>
+          <label className="block text-sm font-medium mb-1 text-white/90">Child&apos;s Name</label>
           <input
             className="w-full rounded-lg border border-white/[.12] bg-[#0f0f0f] text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-[#b6a4ff] px-3 py-2"
             placeholder="Enter your child's name"

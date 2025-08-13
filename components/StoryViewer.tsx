@@ -1,6 +1,7 @@
 'use client'
 
-type Story = { title: string; story: string; tags?: string[] }
+import type { Story } from '@/lib/types'
+
 type Props = { data: Story | null }
 
 export default function StoryViewer({ data }: Props) {

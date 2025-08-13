@@ -60,7 +60,8 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json({ ok: true, data }, { status: 200 })
-  } catch (err) {
+  } catch (error) {
+    console.error('API error:', error)
     return NextResponse.json(
       { ok: false, error: 'Server error' },
       { status: 500 }
